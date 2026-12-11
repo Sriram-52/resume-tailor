@@ -549,6 +549,9 @@ export default function App(): React.JSX.Element {
               onSave={saveActive}
               onAiEdit={(r) => updateProfileResume(active.id, r)}
               profileName={active.name}
+              profiles={profiles}
+              activeId={activeId}
+              onSelectProfile={(pid) => persist({ profiles, activeId: pid })}
               canDelete={profiles.length > 1}
               onRename={renameProfile}
               onDuplicate={duplicateProfile}

@@ -10,6 +10,7 @@ import type {
   PublicationItem
 } from '../../../shared/resume'
 import { Area, Button, CsvField, Field, LinesArea, Spinner } from '../ui'
+import { Label } from '../components/ui/input'
 import { extractResumeText } from '../extract'
 import { MasterChatPanel } from './MasterChatPanel'
 import { getTemplate, templates } from '../templates'
@@ -21,6 +22,9 @@ export function MasterEditor({
   onSave,
   onAiEdit,
   profileName,
+  profiles,
+  activeId,
+  onSelectProfile,
   canDelete,
   onRename,
   onDuplicate,
@@ -32,6 +36,11 @@ export function MasterEditor({
   /** Persist an AI-applied edit immediately (auto-save from the chat panel). */
   onAiEdit: (m: MasterResume) => void
   profileName: string
+  /** Every profile, for the switcher. Only shown when there is more than one. */
+  profiles: { id: string; name: string }[]
+  activeId: string
+  /** Change the global profile selection (shared with the Tailor screen). */
+  onSelectProfile: (id: string) => void
   canDelete: boolean
   onRename: (name: string) => void
   onDuplicate: () => void
@@ -173,7 +182,25 @@ export function MasterEditor({
       {exportErr && <div className="mt-2.5 whitespace-pre-wrap rounded-[8px] border border-danger/30 bg-danger/10 px-3 py-2 text-[13px] text-danger">{exportErr}</div>}
 
       <div className="mt-3.5 flex items-end justify-between gap-4 rounded-[12px] border border-border bg-card p-4">
-        <Field label="Profile name" value={profileName} onChange={onRename} />
+        <div className="flex items-end gap-3">
+          {profiles.length > 1 && (
+            <label className="flex flex-col gap-1.5">
+              <Label>Profile</Label>
+              <select
+                value={activeId}
+                onChange={(e) => onSelectProfile(e.target.value)}
+                title="Switch which resume profile you are editing"
+              >
+                {profiles.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          <Field label="Profile name" value={profileName} onChange={onRename} />
+        </div>
         <div className="flex items-center gap-2.5">
           <Button variant="ghost" onClick={onDuplicate}>
             Duplicate
