@@ -35,7 +35,7 @@ export function Tailor({
   profiles: ResumeProfile[]
   /** Saved applications, so the workspace can show and change the status of the one it is editing. */
   apps: Application[]
-  /** The globally selected profile (sidebar). This is the single source of truth. */
+  /** The globally selected profile (also switchable on the Resume screen). This is the single source of truth. */
   activeId: string
   /** Change the global profile selection. */
   onSelectProfile: (id: string) => void
@@ -539,7 +539,7 @@ export function Tailor({
             ))}
           </select>
           {profiles.length > 1 && (
-            <label className="inline-flex items-center gap-1.5 whitespace-nowrap text-[11px] text-muted-foreground" title="The selected resume profile (shared with the sidebar)">
+            <label className="inline-flex items-center gap-1.5 whitespace-nowrap text-[11px] text-muted-foreground" title="The selected resume profile (shared with the Resume screen)">
               <span>Base</span>
               <select value={activeId} onChange={(e) => onSelectProfile(e.target.value)}>
                 {profiles.map((p) => (

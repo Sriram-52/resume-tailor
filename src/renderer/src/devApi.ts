@@ -354,6 +354,11 @@ export function installDevApi(): void {
     cancelChat: noop,
     setChatGap: noop,
     setChatCover: noop,
-    onChatEvent: () => () => {}
+    onChatEvent: () => () => {},
+    startMasterChat: async () => true,
+    sendMasterChat: async () => ({ ok: true }),
+    cancelMasterChat: noop,
+    getMasterChatResume: async () => null,
+    onMasterChatEvent: () => () => {}
   }
 }
